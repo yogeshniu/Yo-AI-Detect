@@ -140,6 +140,12 @@ class BertEngine:
         res.ai_probability = round(sum(c.ai_probability * c.words for c in res.chunks) / total, 4)
         res.share_ai_words = round(sum(c.words for c in res.chunks if c.ai_probability >= 0.5) / total, 4)
         res.leaning = leaning(res.ai_probability)
+        probs = [c.ai_probability for c in res.chunks]
+        if len(probs) > 1 and max(probs) >= 0.9 and min(probs) <= 0.1:
+            res.cautions.append(
+                "The pieces disagree sharply (some above 90%, some below 10%). A single high piece is not a finding: short, formulaic or "
+                "list-like paragraphs, such as affirmations or boilerplate, can be scored as AI-style even in text written by a person. "
+                "In a first real-world test, two paragraphs of a pre-2023 personal essay by a human writer were scored 98% and 99%.")
         if len(toks) < 150:
             res.cautions.append("Short sample (under 150 words): one paragraph is a thin basis for any conclusion.")
         return res

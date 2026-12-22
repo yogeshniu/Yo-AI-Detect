@@ -58,6 +58,17 @@ class EngineTests(unittest.TestCase):
         self.assertEqual(eng.analyze("Just a few words.").status, "insufficient_text")
         self.assertEqual(eng.analyze("नेपाल सुन्दर देश हो । " * 30).status, "unsupported_script")
 
+    def test_sharply_disagreeing_pieces_get_a_warning(self):
+        def predictor(texts):
+            return [0.99 if i == 0 else 0.02 for i, _ in enumerate(texts)]
+
+        text = " ".join(["first"] * 120) + ".\n\n" + " ".join(["second"] * 120) + ".\n\n" + " ".join(["third"] * 120) + "."
+        r = BertEngine(predictor=predictor).analyze(text)
+        self.assertEqual(len(r.chunks), 3)
+        self.assertTrue(any("pieces disagree sharply" in c for c in r.cautions))
+        calm = BertEngine(predictor=lambda t: [0.5] * len(t)).analyze(text)
+        self.assertFalse(any("pieces disagree sharply" in c for c in calm.cautions))
+
     def test_the_trust_warning_is_always_present(self):
         r = BertEngine(predictor=lambda t: [0.5] * len(t)).analyze(common.all_of("human"))
         self.assertTrue(any("99.57%" in c for c in r.cautions))

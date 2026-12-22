@@ -64,6 +64,7 @@ class EngineEval:
     human_scores: List[float] = field(default_factory=list)
     machine_scores: List[float] = field(default_factory=list)
     warnings: List[str] = field(default_factory=list)
+    notes: List[str] = field(default_factory=list)      # extra findings, such as piece-level false alarms
 
     def to_dict(self) -> Dict:
         return asdict(self)
@@ -121,6 +122,8 @@ def render(evals: List[EngineEval], markdown: bool = False) -> str:
             out.append(f"Separation (AUC): {e.auc:.2f}  (0.50 = no better than chance, 1.00 = perfect)")
         if e.suggested_line is not None:
             out.append(f"Suggested line for your data: {e.suggested_line:g} ({e.suggested_line_note})")
+        for n in e.notes:
+            out.append(f"NOTE: {n}")
         for w in e.warnings:
             out.append(f"WARNING: {w}")
         out.append("")

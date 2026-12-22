@@ -76,8 +76,22 @@ def _cmd_eval(a: argparse.Namespace) -> int:
         except EngineUnavailable as exc:
             print(f"yo-detect: {exc}", file=sys.stderr)
             return 2
-        scorer = lambda t: (lambda r: r.ai_probability * 100 if r.status == "ok" else None)(engine.analyze(t, min_words=min(a.min_words, 40)))
-        evals.append(evaluate("bert", scorer, human, machine, a.bert_line, "AI-style probability in %", a.target_fpr))
+        cache = {}
+
+        def run_bert(t):
+            if t not in cache:
+                cache[t] = engine.analyze(t, min_words=min(a.min_words, 40))
+            return cache[t]
+
+        scorer = lambda t: (lambda r: r.ai_probability * 100 if r.status == "ok" else None)(run_bert(t))
+        be = evaluate("bert", scorer, human, machine, a.bert_line, "AI-style probability in %", a.target_fpr)
+        pieces = [c.ai_probability for t in human for c in run_bert(t).chunks]
+        if pieces:
+            high = sum(1 for p in pieces if p >= 0.9)
+            texts_hit = sum(1 for t in human if any(c.ai_probability >= 0.9 for c in run_bert(t).chunks))
+            be.notes.append(f"Pieces of your HUMAN texts scored 90% or higher: {high} of {len(pieces)} pieces, in {texts_hit} of {len(human)} texts. "
+                            "Averages can hide single paragraphs that were wrongly scored as AI-style.")
+        evals.append(be)
     if a.save_calibration:
         sig = next((e for e in evals if e.engine == "signals"), None)
         if not sig or sig.suggested_line is None:
