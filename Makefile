@@ -1,13 +1,10 @@
-.PHONY: test demo benchmark eval-hc3
+.PHONY: test demo eval
 
 test:
-	PYTHONPATH=src python -m pytest -q
+	PYTHONPATH=src python -m unittest discover -s tests -v
 
 demo:
-	PYTHONPATH=src python -m aidetect.cli examples/sample_ai_like.txt
+	PYTHONPATH=src python -m yodetect.cli analyze examples/ai/ai_1.txt
 
-benchmark:
-	PYTHONPATH=src python scripts/benchmark.py --markdown docs/BENCHMARK.md
-
-eval-hc3:
-	PYTHONPATH=src python scripts/evaluate_hc3.py --markdown docs/HC3_EVALUATION.md
+eval:
+	PYTHONPATH=src python -m yodetect.cli eval --human examples/human --ai examples/ai

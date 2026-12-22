@@ -1,384 +1,96 @@
-# Lynote AI Text Detector
+# Yo AI Detect
 
-<p align="center">
-  <img src="assets/hero.png" alt="Lynote AI Text Detector" width="100%" />
-</p>
+**Explainable writing signals, an optional trained model, and a tool that measures how often they wrongly accuse a human.**
 
+This is a fork of [lynote-ai/ai-text-detector](https://github.com/lynote-ai/ai-text-detector), rebuilt with ideas from
+[SignsOfAI](https://github.com/peopleworks/SignsofAI) and [Open-Detector](https://github.com/Imalwayshere/Open-Detector) (see [NOTICE.md](NOTICE.md)).
 
-<p align="center">
-  <a href="https://github.com/lynote-ai/ai-text-detector/actions/workflows/ci.yml"><img src="https://github.com/lynote-ai/ai-text-detector/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
-  <img src="https://img.shields.io/badge/python-3.9%2B-3776ab" alt="Python 3.9+" />
-  <img src="https://img.shields.io/badge/license-MIT-16a34a" alt="MIT License" />
-</p>
+> **It cannot tell you who wrote a text.** Nothing can, reliably. Published studies find detectors flag the English essays of
+> second-language writers far more often than others, and most machine-written text goes unnoticed. Use this to look closely at
+> writing, never as proof about a person.
 
-<p align="center">
-  <strong>Detect AI-Generated Text at Document and Sentence Levels</strong>
-  <br />
-  Analyze writing patterns, identify potentially AI-generated sentences, and review content classified as human-written, AI-generated, or mixed.
-</p>
+## What it does
 
-<p align="center">
-  <a href="./README-zh-CN.md">简体中文</a>
-  ·
-  <a href="#features">Features</a>
-  ·
-  <a href="#how-it-works">How It Works</a>
-  ·
-  <a href="#use-cases">Use Cases</a>
-  ·
-  <a href="#installation">Installation</a>
-</p>
+| Engine | What it is | Needs |
+|---|---|---|
+| **signals** (default) | A catalogue of 94 stock words and phrases plus sentence rhythm, each finding shown with evidence and a suggested fix. Rules that people use at ordinary rates are shown but not counted | Python only, no downloads |
+| **bert** (optional) | The trained classifier from Open-Detector, run paragraph by paragraph. English academic text | `pip install "yo-ai-detect[bert]"` and a 438 MB model, downloaded on first use |
+| **both** | Shows the two side by side and says plainly whether they agree. It never merges them into one number | the above |
 
-Lynote AI Text Detector is an AI-generated text detection project for analyzing essays, articles, academic writing, notes, transcripts, and other written content. Its production model is designed to examine text at two levels: the overall document and individual sentences.
+Also:
 
-Rather than treating every document as entirely human-written or entirely AI-generated, the production model supports **Human**, **AI**, and **Mixed** document classifications, alongside sentence-level **Human**, **AI**, and **Paraphrased** classifications.
+- **`yo-detect clean`** finds hidden characters (zero-width spaces, direction marks) and look-alike letters from other alphabets, and restores the text.
+- **`yo-detect eval`** measures the engines on **your own** folders of texts. The number to read first is how many of your *human* texts get flagged.
 
-The repository also includes a separate lightweight local analyzer for explainable, offline text-risk triage. The local analyzer and the production two-level model are different components; their capabilities and evaluation results should not be conflated.
-
-## More from Lynote
-
-We also built [Lynote AI Study Agent](https://github.com/lynote-ai/ai-study-agent), an open-source AI Tutor skill with a permission table that defines what it can do and when it needs to ask. The repo includes a benchmark of 19 models across 3,435 conversations. See what each model does when a student asks it to move an exam, clear their study history, or just give them the answer.
-
-## Features
-
-### Document-Level AI Text Detection
-
-Analyze a complete document and classify its overall writing patterns. The production model supports:
-
-- **Human** — classified as human-written.
-- **AI** — classified as AI-generated.
-- **Mixed** — a document containing a combination of writing patterns.
-
-### Sentence-Level AI Detection
-
-Go beyond a single document-level result. The production model also classifies individual sentences as:
-
-- **Human**
-- **AI**
-- **Paraphrased**
-
-Sentence-level results can help reviewers locate sections that warrant closer attention. They should be interpreted as model classifications, not proof of who wrote a sentence.
-
-### Mixed-Content Analysis
-
-Real-world writing may combine original human writing, AI-generated passages, and edited or paraphrased material. The production model includes a `mixed` document class to represent this kind of content rather than forcing every document into a binary human-or-AI label.
-
-### Explainable Local Analysis
-
-The lightweight local analyzer returns an AI-like writing risk estimate with supporting information:
-
-- Risk score from 0 to 100.
-- Verdict and confidence level.
-- Strongest weighted signals.
-- Caveats and limitations.
-- Suggested next steps when useful.
-
-This local analyzer is intended for cautious preliminary review. It is not the production two-level classifier.
-
-### Multilingual Model Development
-
-The production pipeline is designed around multilingual backbones, including XLM-R and ModernBERT, with the current project documentation describing work focused on English, Chinese, Portuguese, and Spanish.
-
-### Responsible Interpretation
-
-AI-text detection is inherently uncertain. Results should be treated as indicators for review, not definitive proof of authorship, misconduct, or intent. Short samples and high-stakes decisions require particular caution.
-
-## How It Works
-
-The production detection pipeline uses a shared model backbone with two classification heads:
-
-1. **Document head** — predicts a document-level class: `human`, `ai`, or `mixed`.
-2. **Sentence head** — predicts sentence-level classes: `human`, `ai`, or `paraphrased`.
-
-The joint training objective combines document-level and sentence-level learning:
-
-`L = L_doc + α · L_sent`
-
-```mermaid
-flowchart TD
-    A[Input document] --> B[Text processing]
-    B --> C[Shared model backbone]
-    C --> D[Document-level head]
-    C --> E[Sentence-level head]
-    D --> F[Human / AI / Mixed]
-    E --> G[Human / AI / Paraphrased]
-    F --> H[Detection output]
-    G --> H
-    H --> I[Human review and interpretation]
-```
-
-The repository contains both the production model pipeline and a lightweight local analyzer. See the [project structure](#project-structure) and the technical documentation for the distinction.
-
-### Production Model Documentation
-
-- [Architecture](detection-model-pipeline/docs/ARCHITECTURE.md)
-- [Model methodology](detection-model-pipeline/docs/MODEL.md)
-- [Data construction](detection-model-pipeline/docs/DATA_CONSTRUCTION.md)
-- [API implementation notes](detection-model-pipeline/docs/API.md)
-
-## Use Cases
-
-### Teacher Triage
-
-A teacher receives a student essay or reflection and wants an initial signal before conducting a closer review.
-
-Suggested workflow:
-
-1. Run the detector on the submitted text.
-2. Review the available document-level result and, where supported, sentence-level classifications.
-3. Consider the result alongside the student's previous writing and other relevant context.
-
-Detection results should never be treated as proof of academic misconduct.
-
-### Editorial Review
-
-An editor wants to review articles, product descriptions, guest posts, or other submitted content for writing patterns that may deserve closer attention.
-
-Why it fits:
-
-- Longer-form prose provides more context for review than very short snippets.
-- Explainable signals can help editors decide which passages to examine.
-- Human editorial judgment remains essential.
-
-### Trust and Safety Queueing
-
-A moderation team wants to prioritize suspicious long-form posts for manual review rather than automatically removing content.
-
-Why it fits:
-
-- Detection signals can support review prioritization.
-- Document-level and sentence-level results can provide different views of the same text.
-- Final moderation decisions remain with human reviewers.
-
-### Internal Content Quality Review
-
-A team wants to review human-written and AI-assisted drafts and identify passages that may need additional editing.
-
-Why it fits:
-
-- Detection results can be used as one signal during content review.
-- Sentence-level analysis can help locate specific passages for closer examination.
-- Results should be interpreted in context, not as definitive authorship claims.
-
-## Detection Results: Two Different Components
-
-This repository includes two distinct detection components. Their outputs should not be treated as interchangeable.
-
-### Production Two-Level Model
-
-The production pipeline is designed to provide:
-
-| Analysis level | Supported classifications |
-|---|---|
-| Document | `human`, `ai`, `mixed` |
-| Sentence | `human`, `ai`, `paraphrased` |
-
-The pipeline includes data preparation, training, calibration, evaluation, and serving code. The repository documentation does not make a general production-accuracy claim.
-
-### Lightweight Local Analyzer
-
-The local analyzer provides a separate risk estimate and evidence signals. Its verdict values are:
-
-- `insufficient_text`
-- `low_ai_likelihood`
-- `mixed_or_uncertain`
-- `high_ai_likelihood`
-
-Example output:
-
-```text
-Conclusion: AI-like signals are present, but this medium-confidence score is a risk estimate rather than proof.
-
-Score: 84/100
-Confidence: medium
-Verdict: high_ai_likelihood
-Words analyzed: 256
-```
-
-The example illustrates the local analyzer's output format; it is not a claim about expected accuracy or production-model output.
-
-## Installation
-
-The lightweight local analyzer can be installed and run with Python.
-
-### Requirements
-
-- Python 3.9 or later.
-
-### Install
+## Install
 
 ```bash
-git clone https://github.com/lynote-ai/ai-text-detector.git
-cd ai-text-detector
-pip install -e .
+pip install -e .                # signals engine only
+pip install -e ".[bert]"        # also the BERT engine (torch and transformers)
 ```
 
-Alternatively, initialize a local environment with:
+Python 3.9 or newer.
+
+## Use
 
 ```bash
-bash scripts/setup.sh
+yo-detect analyze essay.txt                       # explainable signals
+yo-detect analyze essay.txt --format markdown     # or json
+yo-detect analyze essay.txt --engine both         # add the BERT classifier
+cat essay.txt | yo-detect analyze                 # standard input works
+yo-detect clean essay.txt -o essay-clean.txt      # remove hidden characters
 ```
-
-### Run Detection
-
-Analyze a text file:
-
-```bash
-ai-detect examples/sample_ai_like.txt
-```
-
-Return JSON:
-
-```bash
-ai-detect examples/sample_ai_like.txt --json
-```
-
-Read text from standard input:
-
-```bash
-cat essay.txt | ai-detect --json
-```
-
-## Python Usage
-
-The lightweight local analyzer can also be called from Python:
 
 ```python
-from aidetect import analyze_text
+from yodetect import analyze
 
-with open("essay.txt", encoding="utf-8") as file:
-    text = file.read()
-
-result = analyze_text(text)
-
-print("Score:", result.score)
-print("Confidence:", result.confidence)
-print("Verdict:", result.verdict)
-
-for signal in result.strongest_signals():
-    print(signal.name, signal.note)
+result = analyze(open("essay.txt", encoding="utf-8").read())
+s = result.signals
+print(s.score, s.band, s.reading_given)            # reading_given is False for texts under 649 words
+for rule in s.strongest():
+    print(rule.message, rule.count, rule.suggestion)
 ```
 
-## Evaluation
+### What the result says
 
-The repository includes a reproducible evaluation of the **lightweight local analyzer** using the public [HC3 dataset](https://huggingface.co/datasets/Hello-SimpleAI/HC3).
+- **Index 0 to 100.** From the weighted tells per 100 words, and from how even the sentence lengths are.
+- **A line at 30.** At most 5% of 296 human-written texts reached it when the SignsOfAI authors measured *their* engine on research
+  articles, encyclopedia entries and learner essays. This is a port of the method, not a copy of their measurement, so run `eval` on your own texts.
+- **No reading under 649 words.** That is the shortest text their rate was measured on. Below it you get the tells, not a verdict.
+- **Not scored:** non-Latin scripts such as Nepali or Hindi (the rules are for English), and texts under 80 words.
+- **Plain writing is flagged.** The report warns when the style is plain and short-sentenced, which is exactly what detectors wrongly flag.
 
-The documented evaluation uses the English `finance`, `medicine`, and `open_qa` subsets, taking the first 100 rows from each subset.
+## Measure it on your own texts
 
-### Evaluation Snapshot
-
-| Metric | Result |
-|---|---:|
-| Human mean score | 5.4 |
-| AI mean score | 18.4 |
-| Mean separation | 13.0 points |
-| Human coverage | 0.427 |
-| AI coverage | 0.920 |
-| Covered accuracy at `score >= 45` | 0.317 |
-
-These results indicate that the local analyzer separates human and AI answers on average in this sample, but its measured covered accuracy is limited. It is better understood as a cautious triage and explanation tool than as a stand-alone authorship classifier.
-
-**Scope note:** These metrics apply only to the lightweight local analyzer on the documented HC3 sample. They are not benchmark results for the production two-level model.
-
-Read the [full HC3 evaluation report](docs/HC3_EVALUATION.md).
-
-Reproduce the evaluation:
+Put texts you *know* are human-written in one folder, and machine-written ones in another:
 
 ```bash
-make eval-hc3
+yo-detect eval --human my-human-texts/ --ai my-ai-texts/ --engine both
+yo-detect eval --human my-human-texts/ --save-calibration line.json     # then: yo-detect analyze x.txt --calibration line.json
 ```
 
-## Project Structure
+It reports how many human texts were flagged (with a 95% range), how many machine texts were caught, the separation between them (AUC),
+and a suggested line for your data. With fewer than about 75 human texts, even zero flagged cannot show a rate under 5%, and it says so.
 
-```text
-ai-text-detector/
-├── detection-model-pipeline/   # Production two-level model pipeline
-│   ├── code/                   # Pipeline stages and validators
-│   ├── model_entity/           # Model components and backbones
-│   ├── data/demos/             # Synthetic demo data
-│   └── docs/                   # Model and pipeline documentation
-├── assets/                     # Project images and diagrams
-├── docs/                       # Evaluation reports
-├── examples/                   # Example input text
-├── references/                 # Reference documentation
-├── scripts/                    # Local detection and evaluation scripts
-├── src/aidetect/               # Lightweight local analyzer
-├── tests/                      # Tests
-├── AGENTS.md
-├── SKILL.md
-├── README.md
-├── README.zh-CN.md
-├── pyproject.toml
-└── requirements.txt
-```
+## Honest limits
 
-## Developer Integration
+- A low index tells you very little: in the SignsOfAI benchmark about three in four machine-written texts were missed.
+- The BERT model's published 99.57% accuracy is the authors' own test on English academic paragraphs. Check it on writing like yours.
+- Edited, paraphrased or newer-model text is often missed. Careful human writing is sometimes flagged.
+- Nothing here is evidence of misconduct. Compare with earlier writing, ask about drafts and sources, and keep a person in charge.
 
-The primary focus of this project is AI-generated text detection. For local use, the repository provides a CLI and Python interface through the lightweight analyzer.
-
-For hosted integration into another application, see the optional [Lynote AI Detector API](https://lynote.ai/ai-detector-api). API access is an additional integration option, not the central purpose of this repository.
-
-Technical references:
-
-- [Pipeline API documentation](detection-model-pipeline/docs/API.md)
-- [Local reference documentation](references/api-reference.md)
-
-## Development
-
-Run the test suite:
+## Tests
 
 ```bash
-make test
+python -m unittest discover -s tests -t .          # or: make test
 ```
 
-Run the demo:
+The tests use a stand-in for the BERT model, so they run offline and fast. The real model is only needed to use the `bert` engine.
 
-```bash
-make demo
-```
+## Website tool
 
-Run the benchmark:
+The same signals engine runs in the browser at <https://yogeshsn.com.np/ai-writing-signals/>, written in JavaScript from the same rule pack.
 
-```bash
-make benchmark
-```
+## Licence
 
-Run the HC3 evaluation:
-
-```bash
-make eval-hc3
-```
-
-### Continuous Integration
-
-GitHub Actions is configured to run tests on Python 3.9, 3.11, and 3.13, regenerate benchmark and HC3 evaluation reports, and upload the reports as workflow artifacts.
-
-## Contributing
-
-Contributions are welcome. Useful areas include:
-
-- Document-level and sentence-level detection.
-- Multilingual detection.
-- Explainable detection signals.
-- Evaluation methodology and benchmark coverage.
-- Responsible interpretation and safer user guidance.
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidelines.
-
-## Related Projects
-
-- [AI Humanize Text](https://github.com/lynote-ai/humanize-text)
-- [AI Image Detector](https://github.com/lynote-ai/ai-image-detector)
-- [AI Tutor](https://github.com/lynote-ai/ai-tutor)
-
-## License
-
-MIT. See [LICENSE](LICENSE) for details.
-
----
-
-<p align="center">
-  <strong>Lynote AI Text Detector</strong>
-  <br />
-  AI-generated text detection at document and sentence levels.
-</p>
+MIT. See [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md).

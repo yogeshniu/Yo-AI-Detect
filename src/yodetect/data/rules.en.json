@@ -1,0 +1,1135 @@
+{
+ "_credit": "Rule pack adapted from SignsOfAI (c) 2026 Pedro Hernandez - PeopleWorks, MIT licence: https://github.com/peopleworks/SignsofAI . Trimmed to the English rules; see NOTICE.md.",
+ "lexical": [
+  {
+   "id": "lex.delve",
+   "weight": 6.0,
+   "severity": "High",
+   "suggestion": "examine, explore, look into, dig into",
+   "evidence": "48× more frequent post-ChatGPT (excess ratio r=28)",
+   "terms": [
+    "delve",
+    "delves",
+    "delving",
+    "delved"
+   ],
+   "replacements": [
+    "examine",
+    "explore",
+    "look into",
+    "dig into"
+   ]
+  },
+  {
+   "id": "lex.tapestry",
+   "weight": 5.5,
+   "severity": "High",
+   "suggestion": "mix, blend, range, or just name the thing",
+   "evidence": "35× more common post-ChatGPT",
+   "terms": [
+    "tapestry"
+   ],
+   "replacements": [
+    "mix",
+    "blend",
+    "range"
+   ]
+  },
+  {
+   "id": "lex.multifaceted",
+   "weight": 4.0,
+   "severity": "Medium",
+   "suggestion": "complex, or specify the actual facets",
+   "evidence": "28× more common post-ChatGPT",
+   "terms": [
+    "multifaceted",
+    "multi-faceted"
+   ],
+   "replacements": [
+    "complex"
+   ]
+  },
+  {
+   "id": "lex.nuanced",
+   "weight": 4.0,
+   "severity": "Medium",
+   "suggestion": "subtle, detailed, or state the specific distinction",
+   "evidence": "22× more common post-ChatGPT",
+   "terms": [
+    "nuanced"
+   ],
+   "replacements": [
+    "subtle",
+    "detailed"
+   ]
+  },
+  {
+   "id": "lex.pivotal",
+   "weight": 4.0,
+   "severity": "Medium",
+   "suggestion": "key, central, important",
+   "evidence": "16× more common post-ChatGPT",
+   "terms": [
+    "pivotal"
+   ],
+   "replacements": [
+    "key",
+    "central",
+    "important"
+   ]
+  },
+  {
+   "id": "lex.underscore",
+   "weight": 4.0,
+   "severity": "Medium",
+   "suggestion": "show, highlight, stress",
+   "evidence": "10–20× more common (r=13.8)",
+   "terms": [
+    "underscore",
+    "underscores",
+    "underscoring",
+    "underscored"
+   ],
+   "replacements": [
+    "show",
+    "highlight",
+    "stress"
+   ]
+  },
+  {
+   "id": "lex.showcase",
+   "weight": 3.5,
+   "severity": "Medium",
+   "suggestion": "show, present, display",
+   "evidence": "10–20× more common (r=10.7)",
+   "terms": [
+    "showcase",
+    "showcases",
+    "showcasing",
+    "showcased"
+   ],
+   "replacements": [
+    "show",
+    "present",
+    "display"
+   ]
+  },
+  {
+   "id": "lex.crucial",
+   "weight": 3.5,
+   "severity": "Medium",
+   "suggestion": "important, essential, key",
+   "evidence": "14× more common post-ChatGPT (δ=0.037)",
+   "humanRatePer1000": 0.16,
+   "terms": [
+    "crucial"
+   ],
+   "replacements": [
+    "important",
+    "essential",
+    "key"
+   ]
+  },
+  {
+   "id": "lex.intricate",
+   "weight": 4.0,
+   "severity": "Medium",
+   "suggestion": "complex, detailed",
+   "evidence": "RLHF-reinforced 'complexity' word",
+   "terms": [
+    "intricate",
+    "intricacies",
+    "intricately"
+   ],
+   "replacements": [
+    "complex",
+    "detailed"
+   ]
+  },
+  {
+   "id": "lex.testament",
+   "weight": 4.5,
+   "severity": "High",
+   "suggestion": "proof, evidence, sign, or drop the flourish",
+   "evidence": "Common in copula-avoidance ('a testament to')",
+   "terms": [
+    "testament"
+   ],
+   "replacements": [
+    "proof",
+    "evidence",
+    "sign"
+   ]
+  },
+  {
+   "id": "lex.realm",
+   "weight": 3.5,
+   "severity": "Medium",
+   "suggestion": "field, area, world",
+   "evidence": "Filler noun ('in the realm of')",
+   "terms": [
+    "realm"
+   ],
+   "replacements": [
+    "field",
+    "area",
+    "world"
+   ]
+  },
+  {
+   "id": "lex.robust",
+   "weight": 3.0,
+   "severity": "Low",
+   "suggestion": "strong, reliable, solid",
+   "evidence": "RLHF style word",
+   "humanRatePer1000": 0.27,
+   "terms": [
+    "robust"
+   ],
+   "replacements": [
+    "strong",
+    "reliable",
+    "solid"
+   ]
+  },
+  {
+   "id": "lex.foster",
+   "weight": 3.0,
+   "severity": "Low",
+   "suggestion": "encourage, support, build",
+   "evidence": "RLHF style verb",
+   "terms": [
+    "foster",
+    "fosters",
+    "fostering",
+    "fostered"
+   ],
+   "replacements": [
+    "encourage",
+    "support",
+    "build"
+   ]
+  },
+  {
+   "id": "lex.leverage",
+   "weight": 3.5,
+   "severity": "Medium",
+   "suggestion": "use, apply, draw on",
+   "evidence": "RLHF style verb",
+   "terms": [
+    "leverage",
+    "leverages",
+    "leveraging",
+    "leveraged"
+   ],
+   "replacements": [
+    "use",
+    "apply",
+    "draw on"
+   ]
+  },
+  {
+   "id": "lex.seamless",
+   "weight": 3.5,
+   "severity": "Medium",
+   "suggestion": "smooth, smoothly, or show it, don't claim it",
+   "terms": [
+    "seamless",
+    "seamlessly"
+   ],
+   "replacements": [
+    "smooth",
+    "smoothly"
+   ]
+  },
+  {
+   "id": "lex.meticulous",
+   "weight": 3.5,
+   "severity": "Medium",
+   "suggestion": "careful, carefully, thorough",
+   "terms": [
+    "meticulous",
+    "meticulously"
+   ],
+   "replacements": [
+    "careful",
+    "carefully",
+    "thorough"
+   ]
+  },
+  {
+   "id": "lex.myriad",
+   "weight": 3.5,
+   "severity": "Medium",
+   "suggestion": "many, countless, or give the number",
+   "terms": [
+    "myriad"
+   ],
+   "replacements": [
+    "many",
+    "countless"
+   ]
+  },
+  {
+   "id": "lex.plethora",
+   "weight": 3.5,
+   "severity": "Medium",
+   "suggestion": "many, plenty, a lot of",
+   "terms": [
+    "plethora"
+   ],
+   "replacements": [
+    "many",
+    "plenty",
+    "a lot of"
+   ]
+  },
+  {
+   "id": "lex.transformative",
+   "weight": 3.5,
+   "severity": "Medium",
+   "suggestion": "major, far-reaching, or show the change",
+   "terms": [
+    "transformative"
+   ],
+   "replacements": [
+    "major",
+    "far-reaching"
+   ]
+  },
+  {
+   "id": "lex.vibrant",
+   "weight": 3.0,
+   "severity": "Low",
+   "suggestion": "lively, colorful, or a concrete detail",
+   "terms": [
+    "vibrant"
+   ],
+   "replacements": [
+    "lively",
+    "colorful"
+   ]
+  },
+  {
+   "id": "lex.bustling",
+   "weight": 3.5,
+   "severity": "Medium",
+   "suggestion": "busy, crowded, or describe the scene",
+   "terms": [
+    "bustling"
+   ],
+   "replacements": [
+    "busy",
+    "crowded"
+   ]
+  },
+  {
+   "id": "lex.embark",
+   "weight": 3.5,
+   "severity": "Medium",
+   "suggestion": "start, begin, set out",
+   "terms": [
+    "embark",
+    "embarks",
+    "embarking",
+    "embarked"
+   ],
+   "replacements": [
+    "start",
+    "begin",
+    "set out"
+   ]
+  },
+  {
+   "id": "lex.harness",
+   "weight": 3.0,
+   "severity": "Low",
+   "suggestion": "use, tap, apply",
+   "terms": [
+    "harness",
+    "harnessing",
+    "harnesses"
+   ],
+   "replacements": [
+    "use",
+    "tap",
+    "apply"
+   ]
+  },
+  {
+   "id": "lex.elevate",
+   "weight": 3.0,
+   "severity": "Low",
+   "suggestion": "raise, improve, lift",
+   "terms": [
+    "elevate",
+    "elevates",
+    "elevating"
+   ],
+   "replacements": [
+    "raise",
+    "improve",
+    "lift"
+   ]
+  },
+  {
+   "id": "lex.unlock",
+   "weight": 3.0,
+   "severity": "Low",
+   "suggestion": "enable, open up, allow",
+   "terms": [
+    "unlock",
+    "unlocks",
+    "unlocking"
+   ],
+   "replacements": [
+    "enable",
+    "open up",
+    "allow"
+   ]
+  },
+  {
+   "id": "lex.paramount",
+   "weight": 3.5,
+   "severity": "Medium",
+   "suggestion": "essential, most important",
+   "terms": [
+    "paramount"
+   ],
+   "replacements": [
+    "essential",
+    "most important"
+   ]
+  },
+  {
+   "id": "lex.holistic",
+   "weight": 3.0,
+   "severity": "Low",
+   "suggestion": "whole, complete, overall",
+   "terms": [
+    "holistic"
+   ],
+   "replacements": [
+    "whole",
+    "complete",
+    "overall"
+   ]
+  },
+  {
+   "id": "lex.profound",
+   "weight": 3.0,
+   "severity": "Low",
+   "suggestion": "deep, deeply, major",
+   "terms": [
+    "profound",
+    "profoundly"
+   ],
+   "replacements": [
+    "deep",
+    "deeply",
+    "major"
+   ]
+  },
+  {
+   "id": "lex.comprehensive",
+   "weight": 2.5,
+   "severity": "Low",
+   "suggestion": "complete, thorough, full",
+   "humanRatePer1000": 0.41,
+   "terms": [
+    "comprehensive"
+   ],
+   "replacements": [
+    "complete",
+    "thorough",
+    "full"
+   ]
+  },
+  {
+   "id": "lex.evolving",
+   "weight": 3.5,
+   "severity": "Medium",
+   "suggestion": "changing, or say how it changes",
+   "terms": [
+    "ever-evolving",
+    "ever-changing"
+   ],
+   "replacements": [
+    "changing"
+   ]
+  },
+  {
+   "id": "lex.cuttingedge",
+   "weight": 3.0,
+   "severity": "Low",
+   "suggestion": "advanced, new, the latest",
+   "terms": [
+    "cutting-edge"
+   ],
+   "replacements": [
+    "advanced",
+    "new"
+   ]
+  },
+  {
+   "id": "lex.gamechanger",
+   "weight": 3.0,
+   "severity": "Low",
+   "suggestion": "major shift, or state the actual impact",
+   "terms": [
+    "game-changer",
+    "game-changing"
+   ],
+   "replacements": [
+    "major shift"
+   ]
+  },
+  {
+   "id": "lex.moreover",
+   "weight": 2.0,
+   "severity": "Info",
+   "suggestion": "also, and, besides",
+   "humanRatePer1000": 0.98,
+   "terms": [
+    "moreover"
+   ],
+   "replacements": [
+    "also",
+    "and",
+    "besides"
+   ]
+  },
+  {
+   "id": "lex.furthermore",
+   "weight": 2.0,
+   "severity": "Info",
+   "suggestion": "also, and, plus",
+   "humanRatePer1000": 0.77,
+   "terms": [
+    "furthermore"
+   ],
+   "replacements": [
+    "also",
+    "and",
+    "plus"
+   ]
+  },
+  {
+   "id": "lex.notably",
+   "weight": 1.5,
+   "severity": "Info",
+   "suggestion": "often removable",
+   "humanRatePer1000": 0.27,
+   "terms": [
+    "notably"
+   ],
+   "delete": true
+  },
+  {
+   "id": "lex.utilize",
+   "weight": 3.5,
+   "severity": "Medium",
+   "suggestion": "use",
+   "evidence": "Textbook AI inflation of “use”",
+   "humanRatePer1000": 0.35,
+   "terms": [
+    "utilize",
+    "utilizes",
+    "utilizing",
+    "utilized",
+    "utilization"
+   ],
+   "replacements": [
+    "use"
+   ]
+  },
+  {
+   "id": "lex.facilitate",
+   "weight": 3.0,
+   "severity": "Low",
+   "suggestion": "help, ease, run",
+   "humanRatePer1000": 0.3,
+   "terms": [
+    "facilitate",
+    "facilitates",
+    "facilitating",
+    "facilitated"
+   ],
+   "replacements": [
+    "help",
+    "ease",
+    "run"
+   ]
+  },
+  {
+   "id": "lex.streamline",
+   "weight": 3.0,
+   "severity": "Low",
+   "suggestion": "simplify, speed up",
+   "terms": [
+    "streamline",
+    "streamlines",
+    "streamlining",
+    "streamlined"
+   ],
+   "replacements": [
+    "simplify",
+    "speed up"
+   ]
+  },
+  {
+   "id": "lex.empower",
+   "weight": 3.0,
+   "severity": "Low",
+   "suggestion": "enable, equip, let",
+   "terms": [
+    "empower",
+    "empowers",
+    "empowering",
+    "empowerment"
+   ],
+   "replacements": [
+    "enable",
+    "equip",
+    "let"
+   ]
+  },
+  {
+   "id": "lex.beacon",
+   "weight": 3.5,
+   "severity": "Medium",
+   "suggestion": "example, model, or drop the metaphor",
+   "terms": [
+    "beacon"
+   ],
+   "replacements": [
+    "example",
+    "model"
+   ]
+  },
+  {
+   "id": "lex.supercharge",
+   "weight": 3.5,
+   "severity": "Medium",
+   "suggestion": "boost, speed up",
+   "terms": [
+    "supercharge",
+    "supercharges",
+    "supercharging",
+    "supercharged"
+   ],
+   "replacements": [
+    "boost",
+    "speed up"
+   ]
+  },
+  {
+   "id": "lex.just",
+   "weight": 1.0,
+   "severity": "Info",
+   "suggestion": "empty intensifier: usually deletable",
+   "humanRatePer1000": 0.38,
+   "terms": [
+    "just"
+   ],
+   "delete": true
+  },
+  {
+   "id": "lex.simply",
+   "weight": 1.0,
+   "severity": "Info",
+   "suggestion": "empty intensifier: usually deletable",
+   "humanRatePer1000": 0.27,
+   "terms": [
+    "simply"
+   ],
+   "delete": true
+  },
+  {
+   "id": "lex.actually",
+   "weight": 1.0,
+   "severity": "Info",
+   "suggestion": "empty intensifier: usually deletable",
+   "humanRatePer1000": 0.14,
+   "terms": [
+    "actually"
+   ],
+   "delete": true
+  },
+  {
+   "id": "lex.literally",
+   "weight": 1.5,
+   "severity": "Info",
+   "suggestion": "empty intensifier: cut unless it's meant literally",
+   "terms": [
+    "literally"
+   ],
+   "delete": true
+  },
+  {
+   "id": "lex.honestly",
+   "weight": 1.5,
+   "severity": "Info",
+   "suggestion": "empty intensifier: cut it",
+   "terms": [
+    "honestly"
+   ],
+   "delete": true
+  },
+  {
+   "id": "lex.truly",
+   "weight": 1.5,
+   "severity": "Info",
+   "suggestion": "empty intensifier: cut it",
+   "terms": [
+    "truly"
+   ],
+   "delete": true
+  },
+  {
+   "id": "lex.importantly",
+   "weight": 1.5,
+   "severity": "Info",
+   "suggestion": "often removable",
+   "humanRatePer1000": 0.13,
+   "terms": [
+    "importantly"
+   ],
+   "delete": true
+  },
+  {
+   "id": "lex.fundamentally",
+   "weight": 2.0,
+   "severity": "Low",
+   "suggestion": "empty intensifier: cut it",
+   "terms": [
+    "fundamentally"
+   ],
+   "delete": true
+  },
+  {
+   "id": "lex.crucially",
+   "weight": 2.0,
+   "severity": "Low",
+   "suggestion": "empty intensifier: cut it",
+   "terms": [
+    "crucially"
+   ],
+   "delete": true
+  },
+  {
+   "id": "lex.inherently",
+   "weight": 2.0,
+   "severity": "Low",
+   "suggestion": "empty intensifier: cut it",
+   "terms": [
+    "inherently"
+   ],
+   "delete": true
+  },
+  {
+   "id": "lex.inevitably",
+   "weight": 2.0,
+   "severity": "Low",
+   "suggestion": "empty intensifier: cut it",
+   "terms": [
+    "inevitably"
+   ],
+   "delete": true
+  }
+ ],
+ "patterns": [
+  {
+   "id": "rhet.not-just",
+   "weight": 6.0,
+   "severity": "High",
+   "suggestion": "State the claim directly. Cut the “not just… it's…” frame.",
+   "category": "Rhetorical",
+   "regex": "\\bit'?s not (just|only|merely|about)\\b[^.?!\\n]{1,60}?,\\s*it'?s\\b",
+   "message": "Negative parallelism (“it's not just X, it's Y”): feigns depth."
+  },
+  {
+   "id": "rhet.not-only-but",
+   "weight": 5.0,
+   "severity": "Medium",
+   "suggestion": "Split into two plain statements, or lead with the stronger point.",
+   "humanRatePer1000": 0.16,
+   "category": "Rhetorical",
+   "regex": "\\bnot only\\b[^.?!\\n]{1,80}?\\bbut (also|it also)\\b",
+   "message": "Negative parallelism (“not only… but also…”)."
+  },
+  {
+   "id": "rhet.worth-noting",
+   "weight": 4.0,
+   "severity": "Medium",
+   "suggestion": "Delete it and state the point outright.",
+   "category": "Rhetorical",
+   "regex": "\\bit(('?s)| is) worth noting that\\b",
+   "message": "Hedging filler (“it's worth noting that”)."
+  },
+  {
+   "id": "rhet.important-note",
+   "weight": 3.5,
+   "severity": "Medium",
+   "suggestion": "If it's important, just say it. Drop the preamble.",
+   "category": "Rhetorical",
+   "regex": "\\bit is important to (note|remember|consider|understand)\\b",
+   "message": "Hedging filler (“it is important to note…”)."
+  },
+  {
+   "id": "rhet.in-todays",
+   "weight": 4.5,
+   "severity": "High",
+   "suggestion": "Open with a specific fact, claim, or scene instead.",
+   "category": "Rhetorical",
+   "regex": "\\bin today'?s (digital |modern |fast-paced |ever-changing )?(age|world|era|landscape|society)\\b",
+   "message": "Cliché opener (“in today's digital age”)."
+  },
+  {
+   "id": "rhet.in-realm",
+   "weight": 3.5,
+   "severity": "Medium",
+   "suggestion": "Name the field directly: “in medicine…” not “in the realm of medicine…”.",
+   "category": "Rhetorical",
+   "regex": "\\bin the (realm|world|landscape) of\\b",
+   "message": "Filler frame (“in the realm of…”)."
+  },
+  {
+   "id": "rhet.that-being-said",
+   "weight": 2.5,
+   "severity": "Low",
+   "suggestion": "Use “but”, “still”, or nothing.",
+   "category": "Rhetorical",
+   "regex": "\\bthat being said\\b|\\bwith that being said\\b",
+   "message": "Transitional padding (“that being said”)."
+  },
+  {
+   "id": "rhet.when-it-comes",
+   "weight": 2.5,
+   "severity": "Low",
+   "suggestion": "Often deletable: “when it comes to pricing, it's…” → “pricing is…”.",
+   "category": "Rhetorical",
+   "regex": "\\bwhen it comes to\\b",
+   "message": "Padding phrase (“when it comes to”)."
+  },
+  {
+   "id": "rhet.on-one-hand",
+   "weight": 3.0,
+   "severity": "Medium",
+   "suggestion": "If the evidence favors one side, say so. Don't force a two-sided frame.",
+   "category": "Rhetorical",
+   "regex": "\\bon (the )?one hand\\b",
+   "message": "Symmetrical framing (“on one hand… on the other”): false balance."
+  },
+  {
+   "id": "rhet.in-conclusion",
+   "weight": 2.5,
+   "severity": "Low",
+   "suggestion": "End with your actual point, not a signpost.",
+   "humanRatePer1000": 0.22,
+   "category": "Rhetorical",
+   "regex": "\\bin conclusion\\b|\\bto sum up\\b|\\bin summary\\b",
+   "message": "Formulaic wrap-up label."
+  },
+  {
+   "id": "rhet.dive-in",
+   "weight": 3.5,
+   "severity": "Medium",
+   "suggestion": "Just start. Delete the runway.",
+   "category": "Rhetorical",
+   "regex": "\\blet'?s (dive|delve) (in|into)\\b",
+   "message": "Filler call-to-action (“let's dive in”)."
+  },
+  {
+   "id": "rhet.rule-of-three",
+   "weight": 1.2,
+   "severity": "Info",
+   "suggestion": "Fine occasionally; if every list is three items, vary the count.",
+   "humanRatePer1000": 1.09,
+   "category": "Rhetorical",
+   "regex": "\\b(?!(?-i:[\\p{Lu}\\d]+), (?-i:[\\p{Lu}\\d]+),? and (?-i:[\\p{Lu}\\d]+)[.,;])(\\w+), (\\w+),? and (\\w+)[.,;]",
+   "message": "Possible “rule of three”: AI defaults to tricolons."
+  },
+  {
+   "id": "syn.serves-as",
+   "weight": 3.5,
+   "severity": "Medium",
+   "suggestion": "Use “is”/“are” unless the verb adds real meaning.",
+   "humanRatePer1000": 0.16,
+   "category": "Syntactic",
+   "regex": "\\b(serves|stands|acts|functions) as (a|an|the)\\b",
+   "message": "Copula avoidance (“serves as a…” instead of “is a…”)."
+  },
+  {
+   "id": "syn.testament-to",
+   "weight": 5.0,
+   "severity": "High",
+   "suggestion": "Say what it proves plainly, e.g. “shows…” or “proves…”.",
+   "category": "Syntactic",
+   "regex": "\\b(stands|is) as a testament to\\b|\\ba testament to\\b",
+   "message": "Copula inflation (“a testament to…”)."
+  },
+  {
+   "id": "syn.plays-role",
+   "weight": 3.5,
+   "severity": "Medium",
+   "suggestion": "Say what it does: “X drives Y”, not “X plays a crucial role in Y”.",
+   "category": "Syntactic",
+   "regex": "\\bplays a (vital|crucial|key|pivotal|significant|central|major) role\\b",
+   "message": "Inflated construction (“plays a crucial role”)."
+  },
+  {
+   "id": "syn.rich-tapestry",
+   "weight": 5.5,
+   "severity": "High",
+   "suggestion": "Drop the metaphor and name the elements directly.",
+   "category": "Syntactic",
+   "regex": "\\b(rich|intricate|vibrant|complex) tapestry of\\b",
+   "message": "Cliché metaphor (“rich tapestry of…”)."
+  },
+  {
+   "id": "rhet.false-range",
+   "weight": 3.5,
+   "severity": "Medium",
+   "suggestion": "Keep the range only if the span in between is genuinely relevant.",
+   "category": "Rhetorical",
+   "regex": "\\bfrom (ancient|the birth of|the smallest|humble|the dawn of|the depths of)\\b[^.?!\\n]{1,50}?\\bto\\b",
+   "message": "Possible “false range” (“from X to Y”) inflating scope."
+  },
+  {
+   "id": "rhet.end-of-day",
+   "weight": 2.5,
+   "severity": "Low",
+   "suggestion": "Cut it and state the point.",
+   "category": "Rhetorical",
+   "regex": "\\bat the end of the day\\b",
+   "message": "Filler wrap-up (“at the end of the day”)."
+  },
+  {
+   "id": "rhet.at-its-core",
+   "weight": 2.5,
+   "severity": "Low",
+   "suggestion": "Say what it is, plainly.",
+   "category": "Rhetorical",
+   "regex": "\\bat (its|the) core\\b",
+   "message": "Filler frame (“at its core”)."
+  },
+  {
+   "id": "rhet.in-age-of",
+   "weight": 3.0,
+   "severity": "Low",
+   "suggestion": "Open with a specific fact or claim.",
+   "category": "Rhetorical",
+   "regex": "\\bin the age of\\b",
+   "message": "Cliché opener frame (“in the age of…”)."
+  },
+  {
+   "id": "rhet.the-reality-is",
+   "weight": 3.0,
+   "severity": "Low",
+   "suggestion": "Drop the preamble; just state the claim.",
+   "category": "Rhetorical",
+   "regex": "\\bthe (reality|truth) is\\b",
+   "message": "Faux-candor opener (“the truth is…”)."
+  },
+  {
+   "id": "rhet.in-terms-of",
+   "weight": 2.0,
+   "severity": "Info",
+   "suggestion": "Often deletable, or replace with a simple preposition.",
+   "humanRatePer1000": 0.27,
+   "category": "Rhetorical",
+   "regex": "\\bin terms of\\b",
+   "message": "Padding phrase (“in terms of”)."
+  },
+  {
+   "id": "rhet.with-regard-to",
+   "weight": 2.0,
+   "severity": "Info",
+   "suggestion": "Use “about” or “for”.",
+   "humanRatePer1000": 0.2,
+   "category": "Rhetorical",
+   "regex": "\\b(with|in) regards? to\\b",
+   "message": "Padding phrase (“with regard to”)."
+  },
+  {
+   "id": "rhet.in-order-to",
+   "weight": 1.0,
+   "severity": "Info",
+   "suggestion": "Usually just “to”.",
+   "humanRatePer1000": 0.8,
+   "category": "Rhetorical",
+   "regex": "\\bin order to\\b",
+   "message": "Padding (“in order to”)."
+  },
+  {
+   "id": "rhet.going-forward",
+   "weight": 2.0,
+   "severity": "Info",
+   "suggestion": "Use “from now on”, or cut it.",
+   "category": "Rhetorical",
+   "regex": "\\bgoing forward\\b",
+   "message": "Corporate filler (“going forward”)."
+  },
+  {
+   "id": "rhet.in-this-article",
+   "weight": 2.5,
+   "severity": "Low",
+   "suggestion": "Just deliver the content; don't announce it.",
+   "category": "Rhetorical",
+   "regex": "\\bin this (article|post|blog|essay|piece|guide|section)\\b",
+   "message": "Meta-reference (“in this article…”)."
+  },
+  {
+   "id": "rhet.hype-phrase",
+   "weight": 3.5,
+   "severity": "Medium",
+   "suggestion": "State the concrete impact instead.",
+   "category": "Rhetorical",
+   "regex": "\\bparadigm shift\\b|\\bthis (is|changes) (huge|everything)\\b|\\bchanges everything\\b",
+   "message": "Hype phrase (“paradigm shift”, “this changes everything”)."
+  },
+  {
+   "id": "rhet.weasel-attribution",
+   "weight": 4.0,
+   "severity": "Medium",
+   "suggestion": "Name the source, or cut the appeal to authority.",
+   "humanRatePer1000": 0.15,
+   "category": "Rhetorical",
+   "regex": "\\b(experts?|scientists?|researchers?|studies|research|critics|analysts) (agree|say|claim|believe|show|shows|suggest|argue|note|found)\\b|\\bit is widely (regarded|considered|believed|accepted|known)\\b|\\bwidely (regarded|considered|seen) as\\b|\\bit(('| i)s| is) (said|believed|thought) that\\b|\\bmany (people )?(believe|argue|say)\\b",
+   "message": "Weasel attribution (“experts agree”, “studies show”) with no named source."
+  },
+  {
+   "id": "rhet.throat-clearing",
+   "weight": 3.5,
+   "severity": "Medium",
+   "suggestion": "Delete it and make the point.",
+   "category": "Rhetorical",
+   "regex": "\\bhere'?s the thing\\b|\\blet me be (clear|honest)\\b|\\blet'?s be (clear|honest|real)\\b|\\bi'?ll be honest\\b|\\bmake no mistake\\b|\\bto be (clear|honest|fair)\\b",
+   "message": "Throat-clearing opener (“here's the thing”, “let me be clear”)."
+  },
+  {
+   "id": "rhet.rhetorical-setup",
+   "weight": 3.5,
+   "severity": "Medium",
+   "suggestion": "Cut the tease; state it.",
+   "category": "Rhetorical",
+   "regex": "\\bwhat if i told you\\b|\\bthink about it\\b|\\bplot twist\\b|\\bhere'?s the (kicker|catch|secret)\\b|\\bpicture this\\b",
+   "message": "Rhetorical setup (“what if I told you”, “plot twist”)."
+  },
+  {
+   "id": "rhet.faux-insight",
+   "weight": 4.0,
+   "severity": "Medium",
+   "suggestion": "Drop the framing; just share the point.",
+   "category": "Rhetorical",
+   "regex": "\\bwhat (everyone|most people|nobody) (gets? wrong|miss(es)?|forgets?|doesn'?t (tell|know))\\b|\\bwhat nobody tells you\\b|\\bthe (part|thing) (that )?(most people|everyone) (skip|skips|miss|misses|gets? wrong)\\b|\\bhere'?s what (most people|everyone|nobody) (miss(es)?|gets? wrong)\\b",
+   "message": "Faux-insight setup (“what nobody tells you”, “the part most people skip”)."
+  },
+  {
+   "id": "syn.colon-reveal",
+   "weight": 3.0,
+   "severity": "Low",
+   "suggestion": "Use a plain sentence.",
+   "category": "Syntactic",
+   "regex": "\\bthe (truth|reality|catch|problem|point|kicker|bottom line|secret|result|lesson|takeaway)\\s*:",
+   "message": "Dramatic colon reveal (“the truth:”)."
+  },
+  {
+   "id": "syn.superficial-ing",
+   "weight": 3.5,
+   "severity": "Medium",
+   "suggestion": "State the point in its own sentence, or cut it.",
+   "category": "Syntactic",
+   "regex": ",\\s+(highlighting|underscoring|emphasi[sz]ing|showcasing|demonstrating|illustrating|reflecting|signal(l)?ing|cementing|solidifying|reinforcing|underlining)\\b",
+   "message": "Participial padding (“, highlighting…”) that fakes analysis."
+  },
+  {
+   "id": "rhet.negative-listing",
+   "weight": 3.0,
+   "severity": "Low",
+   "suggestion": "State what it IS, directly.",
+   "category": "Rhetorical",
+   "regex": "\\bnot [^.?!\\n]{1,30}\\.\\s+not [^.?!\\n]{1,30}\\.",
+   "message": "Negative listing (“Not X. Not Y.”) staccato."
+  },
+  {
+   "id": "fmt.emoji-heading",
+   "weight": 3.0,
+   "severity": "Low",
+   "suggestion": "Headings don't need emoji.",
+   "category": "Rhetorical",
+   "regex": "(?m)^\\s{0,3}#{1,6}\\s+[^\\n]*[\\u2190-\\u21FF\\u2300-\\u27BF\\u2600-\\u26FF\\u2B00-\\u2BFF\\uD83C-\\uDBFF]",
+   "message": "Emoji in a heading: formatting slop."
+  },
+  {
+   "id": "fmt.midsentence-bold",
+   "weight": 2.0,
+   "severity": "Info",
+   "suggestion": "Emphasis rarely helps prose; cut the bold.",
+   "category": "Rhetorical",
+   "regex": "(?m)(?<=[a-z,;])\\s\\*\\*[^\\n*]{1,60}\\*\\*",
+   "message": "Mid-sentence bold: formatting slop."
+  },
+  {
+   "id": "chat.model-self-reference",
+   "weight": 6.0,
+   "severity": "High",
+   "suggestion": "Delete it. If the text was drafted with a tool, say so in the acknowledgements instead.",
+   "evidence": "0 occurrences in the 413,258-word en half of the human calibration corpus (pre-2022, 271 texts, 206 of them learner essays)",
+   "category": "Rhetorical",
+   "regex": "\\bas an? (AI|artificial intelligence)( language)?( model| assistant)?\\b|\\bas a large language model\\b|\\bI(’|')?m an AI\\b",
+   "message": "A sentence the assistant says about itself, not a sentence in a document."
+  },
+  {
+   "id": "chat.training-cutoff",
+   "weight": 6.0,
+   "severity": "High",
+   "suggestion": "Delete it, and check the claim it was hedging.",
+   "evidence": "0 occurrences in the 413,258-word en half of the human calibration corpus (pre-2022, 271 texts, 206 of them learner essays)",
+   "category": "Rhetorical",
+   "regex": "\\bas of my (last )?(training|knowledge)[- ](update|cutoff|cut-off|data)\\b|\\bmy training data (only )?(goes|extends|runs) up to\\b|\\bas of my last update\\b",
+   "message": "A disclaimer about a model’s training data, left in the text."
+  },
+  {
+   "id": "chat.signoff",
+   "weight": 6.0,
+   "severity": "High",
+   "suggestion": "Delete it. The document has no reader to offer further help to.",
+   "evidence": "0 occurrences in the 413,258-word en half of the human calibration corpus (pre-2022, 271 texts, 206 of them learner essays)",
+   "category": "Rhetorical",
+   "regex": "\\bI hope th(is|at) helps\\b|\\bhope th(is|at) helps\\b|\\bwould you like me to\\b|\\blet me know if you(’|')?(d| would) like\\b|\\bis there anything else (I can|you(’|')?d like)\\b",
+   "message": "The closing line of an assistant’s reply, inside the document."
+  },
+  {
+   "id": "chat.capability-disclaimer",
+   "weight": 5.0,
+   "severity": "High",
+   "suggestion": "Delete it, and supply the source it was standing in for.",
+   "evidence": "0 occurrences in the 413,258-word en half of the human calibration corpus (pre-2022, 271 texts, 206 of them learner essays)",
+   "category": "Rhetorical",
+   "regex": "\\bI (can(’|')?t|cannot|do not|don(’|')?t) (browse|access) (the )?(internet|web|real-?time)\\b|\\bI (do not|don(’|')?t) have (access to )?real-?time (data|information|access)\\b|\\bI(’|')?m unable to browse\\b",
+   "message": "A statement about what the writing tool cannot do."
+  },
+  {
+   "id": "chat.answer-preamble",
+   "weight": 5.0,
+   "severity": "High",
+   "suggestion": "Delete it. The document should start with the document.",
+   "evidence": "0 occurrences in the 413,258-word en half of the human calibration corpus (pre-2022, 271 texts, 206 of them learner essays)",
+   "category": "Rhetorical",
+   "regex": "\\bhere(’|')?s (the|a|your) (rewritten|revised|edited|updated|improved|polished) (version|text|draft|paragraph|essay|article)\\b|\\bhere is (the|a|your) (rewritten|revised|edited|updated|improved|polished) (version|text|draft|paragraph|essay|article)\\b",
+   "message": "The line a tool prints before handing back its answer."
+  },
+  {
+   "id": "chat.eager-opener",
+   "weight": 3.5,
+   "severity": "Medium",
+   "suggestion": "Delete it. Nobody asked the document a question.",
+   "evidence": "0 occurrences in the 413,258-word en half of the human calibration corpus (pre-2022, 271 texts, 206 of them learner essays)",
+   "category": "Rhetorical",
+   "regex": "(?m)(?:^|(?<=[.!?])\\s)(Certainly|Of course|Absolutely|Sure thing|Great question)!",
+   "message": "An assistant’s eager opener (“Certainly!”, “Great question!”)."
+  }
+ ]
+}

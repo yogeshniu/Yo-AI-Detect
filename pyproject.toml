@@ -3,28 +3,30 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "ai-detector-skill"
-version = "0.1.0"
-description = "A compact agent skill and CLI for evidence-based AI-generated text risk analysis."
+name = "yo-ai-detect"
+version = "0.2.0"
+description = "Explainable AI-writing signals, an optional BERT classifier, and an evaluation tool that measures false accusations."
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
-authors = [{ name = "Open Source Contributors" }]
-keywords = ["ai-detection", "agent-skill", "claude-code", "codex", "text-analysis"]
+authors = [{ name = "Yogesh Sharma Neupane" }]
+keywords = ["ai-detection", "writing", "stylometry", "text-analysis", "academic-integrity"]
 classifiers = [
   "Development Status :: 3 - Alpha",
-  "Intended Audience :: Developers",
+  "Intended Audience :: Education",
   "License :: OSI Approved :: MIT License",
   "Programming Language :: Python :: 3",
   "Topic :: Text Processing :: Linguistic",
 ]
 
+[project.optional-dependencies]
+bert = ["torch>=2.2", "transformers>=4.40"]
+
 [project.scripts]
-ai-detect = "aidetect.cli:main"
+yo-detect = "yodetect.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
-[tool.pytest.ini_options]
-pythonpath = ["src"]
-testpaths = ["tests"]
+[tool.setuptools.package-data]
+yodetect = ["data/*.json"]

@@ -1,33 +1,13 @@
 # Contributing
 
-Keep the project small, explainable, and honest.
+Keep the project small, explainable and honest.
 
-## Recommended Workflow
+1. `pip install -e .` then `make test` (the suite is `unittest`, no extra packages).
+2. If you change a rule, a weight or the scoring, say why, and show what `yo-detect eval` gives on texts you know are human.
+3. If you change the signals engine, change `assets/js/tools/aisignals.js` on the website to match, and compare the two on the example texts.
 
-1. Install locally with `pip install -e .` or `bash scripts/setup.sh`.
-2. Run `make test`.
-3. Run `make benchmark`.
-4. Update `SKILL.md`, `README.md`, and `references/api-reference.md` when public behavior changes.
+Good contributions: false-positive examples (human texts that get flagged), better evidence with tests, rules for other languages
+(measured, not guessed), clearer wording for non-experts.
 
-## Good Contributions
-
-- Better evidence signals with tests
-- Clearer agent instructions
-- Better Chinese or multilingual handling that remains explainable
-- False-positive examples and calibration notes
-- Compatibility notes for additional agents
-- Safer install and setup ergonomics for open source users
-
-## Avoid
-
-- Claims of forensic certainty
-- Hidden network calls
-- Heavy dependencies without a strong reason
-- Features that encourage accusations or disciplinary decisions
-- Output wording that frames scores as proof
-
-## Pull Request Notes
-
-- Keep runtime dependencies minimal.
-- Prefer additive, well-tested heuristics over opaque model claims.
-- If you adjust scoring behavior, include a benchmark or fixture update that explains why.
+Please avoid: claims of certainty, features that help people accuse others, hidden network calls, features that help text avoid detection,
+and heavy dependencies without a strong reason.

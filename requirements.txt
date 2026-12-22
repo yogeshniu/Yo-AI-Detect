@@ -1,2 +1,2 @@
-# Runtime dependencies are defined in pyproject.toml.
-# This project currently uses only the Python standard library at runtime.
+# The signals engine uses only the Python standard library.
+# The optional BERT engine needs:  pip install "yo-ai-detect[bert]"  (torch and transformers).
