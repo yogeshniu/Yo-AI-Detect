@@ -86,8 +86,28 @@ One local test on **302 samples (about 700 words each) from 48 pre-2022 engineer
 - The BERT paragraph false alarms are not evenly spread. They gather in committee-written standards and specifications, and in policy and
   management reports with generic institutional language (in one such report, 31% of paragraphs). 28 of the 47 books have at least one.
 - So: never treat a single high paragraph as a finding. Look at the whole text, and at the type of writing.
-- These are professionally edited technical books. They say nothing yet about student essays, or about essays by second-language writers,
-  which is the test that matters most. Build that corpus (with permission) and run `yo-detect eval --by-folder` on it.
+- These are professionally edited technical books, so the second test below looks at other kinds of writing.
+
+### Essays and papers
+
+**422 samples** of human writing, all from before 2022: 226 learner essays from the [PELIC](https://zenodo.org/records/3991977) corpus
+(University of Pittsburgh; Arabic, Korean, Chinese, Japanese, Spanish and Turkish speakers; 250 to 900 words), 91 samples from 40 CC BY
+papers by Nepal-based authors (2014 to 2021; their first language was not checked), and 105 samples of US student writing. The texts
+were deleted after the run and are not part of this repository.
+
+| Human texts flagged | Signals engine (line 30) | BERT engine (line 70) |
+|---|---|---|
+| All samples | **13 of 421 = 3.1%** (95% range 1.8% to 5.2%) | **0 of 422** (95% range 0% to 0.9%) |
+| Learner essays | 12 of 225 (highest score 42.0) | 0 of 226 (highest 6.3%) |
+| Nepal-authored papers | 0 of 91 (highest 28.5) | 0 of 91 (highest 67.3%) |
+| US student writing | 1 of 105 (highest 34.4) | 0 of 105 (highest 38.8%) |
+
+- BERT scored **108 of 1,976 paragraphs (5.5%) 90% or higher**, in 68 of the 422 samples, although no whole sample was flagged.
+- For at most 5% false flags on this data, the line would be about **28** (signals) and **19%** (BERT). These come from human texts only:
+  with no machine texts in the run, they say nothing about how much machine writing would be missed at those lines. The defaults are unchanged.
+- The signals results for learner essays are **below the engine's 649-word reading floor** (this run used `--min-words 250`), so they are
+  a warning, not a calibration.
+- PELIC learners studied in the US and none speaks Nepali. Nepali students' essays are still untested.
 
 ## Honest limits
 
