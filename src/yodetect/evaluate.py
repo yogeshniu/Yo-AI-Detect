@@ -65,6 +65,7 @@ class EngineEval:
     machine_scores: List[float] = field(default_factory=list)
     warnings: List[str] = field(default_factory=list)
     notes: List[str] = field(default_factory=list)      # extra findings, such as piece-level false alarms
+    groups: Dict[str, Dict] = field(default_factory=dict)   # per sub-folder (for example per book): texts, flagged, highest score
 
     def to_dict(self) -> Dict:
         return asdict(self)
@@ -107,6 +108,21 @@ def evaluate(engine: str, scorer: Callable[[str], Optional[float]], human: List[
     return ev
 
 
+def group_summary(names: List[str], texts: List[str], scorer: Callable[[str], Optional[float]], line: float) -> Dict[str, Dict]:
+    """Per first-level sub-folder: how many texts were scored and flagged, and the highest score."""
+    out: Dict[str, Dict] = {}
+    for rel, text in zip(names, texts):
+        g = rel.replace("\\", "/").split("/")[0] if ("/" in rel.replace("\\", "/")) else "(top folder)"
+        s = scorer(text)
+        if s is None:
+            continue
+        d = out.setdefault(g, {"n": 0, "flagged": 0, "highest": 0.0})
+        d["n"] += 1
+        d["flagged"] += 1 if s >= line else 0
+        d["highest"] = max(d["highest"], s)
+    return out
+
+
 def render(evals: List[EngineEval], markdown: bool = False) -> str:
     out: List[str] = ["# Evaluation" if markdown else "Evaluation", ""]
     for e in evals:
@@ -124,6 +140,10 @@ def render(evals: List[EngineEval], markdown: bool = False) -> str:
             out.append(f"Suggested line for your data: {e.suggested_line:g} ({e.suggested_line_note})")
         for n in e.notes:
             out.append(f"NOTE: {n}")
+        if e.groups:
+            out.append("By folder (texts scored, flagged, highest score):")
+            for g, d in sorted(e.groups.items(), key=lambda kv: (-kv[1]["flagged"], -kv[1]["highest"])):
+                out.append(f"  {g[:50]:50} {d['n']:3} {d['flagged']:3} {d['highest']:6.1f}")
         for w in e.warnings:
             out.append(f"WARNING: {w}")
         out.append("")

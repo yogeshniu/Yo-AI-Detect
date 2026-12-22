@@ -21,6 +21,7 @@ classifiers = [
 
 [project.optional-dependencies]
 bert = ["torch>=2.2", "transformers>=4.40"]
+corpus = ["pymupdf"]
 
 [project.scripts]
 yo-detect = "yodetect.cli:main"

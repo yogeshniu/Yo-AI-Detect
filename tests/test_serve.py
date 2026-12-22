@@ -81,8 +81,10 @@ class ServeTests(unittest.TestCase):
     def test_too_large(self):
         req = urllib.request.Request(f"http://127.0.0.1:{self.port}/analyze", data=b"{}", method="POST")
         req.add_header("Content-Length", str(3 * 1024 * 1024))
-        with self.assertRaises((urllib.error.HTTPError, ConnectionError, urllib.error.URLError)):
+        with self.assertRaises((urllib.error.HTTPError, ConnectionError, urllib.error.URLError)) as ctx:
             urllib.request.urlopen(req)
+        if hasattr(ctx.exception, "close"):
+            ctx.exception.close()
 
 
 if __name__ == "__main__":

@@ -21,6 +21,7 @@ Also:
 
 - **`yo-detect clean`** finds hidden characters (zero-width spaces, direction marks) and look-alike letters from other alphabets, and restores the text.
 - **`yo-detect eval`** measures the engines on **your own** folders of texts. The number to read first is how many of your *human* texts get flagged.
+- **`tools/make_corpus.py`** builds a folder of known-human samples from PDF books you already have (pre-2022 only, English prose only, duplicates removed), for `eval --by-folder`.
 
 ## Install
 
@@ -71,6 +72,22 @@ yo-detect eval --human my-human-texts/ --save-calibration line.json     # then: 
 
 It reports how many human texts were flagged (with a 95% range), how many machine texts were caught, the separation between them (AUC),
 and a suggested line for your data. With fewer than about 75 human texts, even zero flagged cannot show a rate under 5%, and it says so.
+
+## Measured so far
+
+One local test on **302 samples (about 700 words each) from 48 pre-2022 engineering books** by human authors, made with `tools/make_corpus.py`
+(books skipped: scanned, no readable year, duplicates). The text itself is copyrighted and stays on the machine; only these numbers are kept.
+
+| | Whole samples flagged | Paragraph level |
+|---|---|---|
+| Signals engine (line 30) | **0 of 299** (95% range 0% to 1.3%); highest score 26.7 | not applicable |
+| BERT engine (line 70) | **0 of 299** (95% range 0% to 1.3%) | **103 of 2,136 paragraphs (4.8%) scored 90% or higher as AI-style**, in 70 of 299 samples (23%) |
+
+- The BERT paragraph false alarms are not evenly spread. They gather in committee-written standards and specifications, and in policy and
+  management reports with generic institutional language (in one such report, 31% of paragraphs). 28 of the 47 books have at least one.
+- So: never treat a single high paragraph as a finding. Look at the whole text, and at the type of writing.
+- These are professionally edited technical books. They say nothing yet about student essays, or about essays by second-language writers,
+  which is the test that matters most. Build that corpus (with permission) and run `yo-detect eval --by-folder` on it.
 
 ## Honest limits
 

@@ -1,4 +1,6 @@
 __pycache__/
+corpus_local/
+corpus*/
 *.pyc
 .venv/
 venv/

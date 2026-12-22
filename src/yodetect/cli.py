@@ -9,7 +9,7 @@ from . import __version__
 from .artifacts import clean, scan
 from .bert import MODEL_ID, BertEngine, EngineUnavailable
 from .calibration import Calibration
-from .evaluate import evaluate, read_folder, render
+from .evaluate import evaluate, group_summary, read_folder, render
 from .report import ENGINES, analyze, to_json, to_text
 from .signals import analyze_signals
 
@@ -58,7 +58,9 @@ def _cmd_clean(a: argparse.Namespace) -> int:
 
 
 def _cmd_eval(a: argparse.Namespace) -> int:
-    human = [t for _, t in read_folder(a.human)]
+    pairs = read_folder(a.human)
+    human_names = [n for n, _ in pairs]
+    human = [t for _, t in pairs]
     machine = [t for _, t in read_folder(a.ai)] if a.ai else []
     if not human:
         print(f"yo-detect: no .txt or .md files found in {a.human}", file=sys.stderr)
@@ -68,7 +70,10 @@ def _cmd_eval(a: argparse.Namespace) -> int:
     if a.engine in ("signals", "both"):
         line = a.line if a.line is not None else cal.uncertain_from
         scorer = lambda t: (lambda r: r.score if r.status == "ok" else None)(analyze_signals(t, min_words=a.min_words, calibration=cal))
-        evals.append(evaluate("signals", scorer, human, machine, line, "0 to 100 index", a.target_fpr))
+        se = evaluate("signals", scorer, human, machine, line, "0 to 100 index", a.target_fpr)
+        if a.by_folder:
+            se.groups = group_summary(human_names, human, scorer, line)
+        evals.append(se)
     if a.engine in ("bert", "both"):
         engine = BertEngine(model_name=a.model, device=a.device)
         try:
@@ -91,6 +96,8 @@ def _cmd_eval(a: argparse.Namespace) -> int:
             texts_hit = sum(1 for t in human if any(c.ai_probability >= 0.9 for c in run_bert(t).chunks))
             be.notes.append(f"Pieces of your HUMAN texts scored 90% or higher: {high} of {len(pieces)} pieces, in {texts_hit} of {len(human)} texts. "
                             "Averages can hide single paragraphs that were wrongly scored as AI-style.")
+        if a.by_folder:
+            be.groups = group_summary(human_names, human, scorer, a.bert_line)
         evals.append(be)
     if a.save_calibration:
         sig = next((e for e in evals if e.engine == "signals"), None)
@@ -145,6 +152,7 @@ def build_parser() -> argparse.ArgumentParser:
     ev.add_argument("--line", type=float, help="score at or above which a text counts as flagged (signals; default from calibration)")
     ev.add_argument("--bert-line", type=float, default=70.0, help="probability in %% at or above which a text is flagged (bert)")
     ev.add_argument("--target-fpr", type=float, default=0.05, help="share of human texts you accept flagging (default 0.05)")
+    ev.add_argument("--by-folder", action="store_true", help="also show results for each sub-folder of --human (for example each book)")
     ev.add_argument("--save-calibration", help="write the suggested line for the signals engine to this JSON file")
     ev.add_argument("--calibration")
     ev.add_argument("--min-words", type=int, default=80)
