@@ -15,7 +15,7 @@ from typing import Callable, Dict, List, Optional
 from .text import paragraphs, script_shares, sentences, words
 
 MODEL_ID = "followsci/bert-ai-text-detector"
-INSTALL_HINT = "The BERT engine needs extra libraries. Install them with:  pip install \"yo-ai-detect[bert]\"  (or: pip install torch transformers)"
+INSTALL_HINT = "The BERT engine needs extra libraries. Install them with:  pip install \"yo-ai-detect[bert] @ https://github.com/yogeshniu/Yo-AI-Detect/archive/refs/heads/main.zip\"  (or: pip install torch transformers)"
 
 
 class EngineUnavailable(RuntimeError):

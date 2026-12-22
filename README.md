@@ -14,7 +14,7 @@ This is a fork of [lynote-ai/ai-text-detector](https://github.com/lynote-ai/ai-t
 | Engine | What it is | Needs |
 |---|---|---|
 | **signals** (default) | A catalogue of 94 stock words and phrases plus sentence rhythm, each finding shown with evidence and a suggested fix. Rules that people use at ordinary rates are shown but not counted | Python only, no downloads |
-| **bert** (optional) | The trained classifier from Open-Detector, run paragraph by paragraph. English academic text | `pip install "yo-ai-detect[bert]"` and a 438 MB model, downloaded on first use |
+| **bert** (optional) | The trained classifier from Open-Detector, run paragraph by paragraph. English academic text | `pip install "yo-ai-detect[bert] @ https://github.com/yogeshniu/Yo-AI-Detect/archive/refs/heads/main.zip"` and a 438 MB model, downloaded on first use |
 | **both** | Shows the two side by side and says plainly whether they agree. It never merges them into one number | the above |
 
 Also:
@@ -132,7 +132,7 @@ The same signals engine runs in the browser at <https://yogeshsn.com.np/ai-writi
 The BERT model is too big for a web page, so the website tool can use **your** copy instead:
 
 ```bash
-pip install "yo-ai-detect[bert]"
+pip install "yo-ai-detect[bert] @ https://github.com/yogeshniu/Yo-AI-Detect/archive/refs/heads/main.zip"
 yo-detect serve                       # listens on 127.0.0.1:8765 only; leave it running
 ```
 
