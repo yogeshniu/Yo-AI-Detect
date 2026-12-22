@@ -32,6 +32,18 @@ pip install -e ".[bert]"        # also the BERT engine (torch and transformers)
 
 Python 3.9 or newer.
 
+Two more trained models can be run the same way (same libraries; downloaded on first use):
+
+```
+yo-detect analyze essay.txt --engine desklib      # 1.7 GB, the best of the three in our test
+yo-detect analyze essay.txt --engine all          # signals, BERT, desklib and e5 side by side
+```
+
+desklib is [desklib/ai-text-detector-v1.01](https://huggingface.co/desklib/ai-text-detector-v1.01) (MIT) and e5 is
+[MayZhou/e5-small-lora-ai-generated-detector](https://huggingface.co/MayZhou/e5-small-lora-ai-generated-detector) (MIT).
+Model results come with reasons: the piece is scored again without each sentence in turn, and if one sentence decides the score it is
+reported as unsure.
+
 ## Use
 
 ```bash
@@ -108,6 +120,28 @@ were deleted after the run and are not part of this repository.
 - The signals results for learner essays are **below the engine's 649-word reading floor** (this run used `--min-words 250`), so they are
   a warning, not a calibration.
 - PELIC learners studied in the US and none speaks Nepali. Nepali students' essays are still untested.
+
+### Three trained models compared
+
+**570 texts**, the same for each model: 150 learner essays (PELIC), 70 samples of papers by Nepal-based authors, 150 human and 200
+machine texts from the [MAGE](https://huggingface.co/datasets/yaful/MAGE) test set.
+
+| Flagged at 70% | BERT | desklib | e5 |
+|---|---|---|---|
+| Learner essays (150 human) | 0 | 8 | **92** |
+| Nepal-authored papers (70 human) | 0 | 0 | 9 |
+| MAGE human (150) | 0 | 6 | 50 |
+| MAGE machine (200) | **4** | 189 | 179 |
+
+- **desklib** is the only one that both caught most machine text and rarely accused people. It is reported as leaning AI-style only from
+  **92%**: there it flags 4 of 370 human texts (1.1%) and catches 179 of 200 machine texts. That line was chosen on these same texts,
+  so expect it to do somewhat worse on new ones. 5.1% of human *paragraphs* still scored 90% or higher.
+- **BERT** almost never accused anyone here, and missed almost all of the machine text. A low BERT score means very little.
+- **e5 should not be used to judge people.** It is in the command line for comparison and left out of the website.
+- MAGE holds text from older AI models. On three texts written by a 2026 model, desklib scored 100%, 20% and 33%.
+
+Figures published above were measured before a fix to how a very short last paragraph was joined (it could drop one piece and repeat
+another), so the BERT numbers there may be slightly off.
 
 ## Honest limits
 

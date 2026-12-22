@@ -10,6 +10,7 @@ from .artifacts import clean, scan
 from .bert import MODEL_ID, BertEngine, EngineUnavailable
 from .calibration import Calibration
 from .evaluate import evaluate, group_summary, read_folder, render
+from .models import MODEL_ENGINES
 from .report import ENGINES, analyze, to_json, to_text
 from .signals import analyze_signals
 
@@ -27,9 +28,10 @@ def _calibration(path: Optional[str]) -> Optional[Calibration]:
 
 def _cmd_analyze(a: argparse.Namespace) -> int:
     text = _read(a.path)
-    bert = BertEngine(model_name=a.model, device=a.device) if a.engine in ("bert", "both") else None
+    bert = BertEngine(model_name=a.model, device=a.device) if a.engine in ("bert", "both", "all") else None
+    models = {n: MODEL_ENGINES[n](device=a.device) for n in ("desklib", "e5") if a.engine in (n, "all")}
     try:
-        result = analyze(text, engine=a.engine, calibration=_calibration(a.calibration), bert=bert, min_words=a.min_words)
+        result = analyze(text, engine=a.engine, calibration=_calibration(a.calibration), bert=bert, min_words=a.min_words, models=models)
     except EngineUnavailable as exc:
         print(f"yo-detect: {exc}", file=sys.stderr)
         return 2
@@ -67,15 +69,17 @@ def _cmd_eval(a: argparse.Namespace) -> int:
         return 1
     cal = _calibration(a.calibration) or Calibration()
     evals = []
-    if a.engine in ("signals", "both"):
+    if a.engine in ("signals", "both", "all"):
         line = a.line if a.line is not None else cal.uncertain_from
         scorer = lambda t: (lambda r: r.score if r.status == "ok" else None)(analyze_signals(t, min_words=a.min_words, calibration=cal))
         se = evaluate("signals", scorer, human, machine, line, "0 to 100 index", a.target_fpr)
         if a.by_folder:
             se.groups = group_summary(human_names, human, scorer, line)
         evals.append(se)
-    if a.engine in ("bert", "both"):
-        engine = BertEngine(model_name=a.model, device=a.device)
+    for name in ("bert", "desklib", "e5"):
+        if not (a.engine in (name, "all") or (name == "bert" and a.engine == "both")):
+            continue
+        engine = MODEL_ENGINES[name](model_name=a.model if name == "bert" else None, device=a.device)
         try:
             engine._load()
         except EngineUnavailable as exc:
@@ -83,13 +87,13 @@ def _cmd_eval(a: argparse.Namespace) -> int:
             return 2
         cache = {}
 
-        def run_bert(t):
+        def run_bert(t, engine=engine, cache=cache):
             if t not in cache:
-                cache[t] = engine.analyze(t, min_words=min(a.min_words, 40))
+                cache[t] = engine.analyze(t, min_words=min(a.min_words, 40), explain=False)
             return cache[t]
 
         scorer = lambda t: (lambda r: r.ai_probability * 100 if r.status == "ok" else None)(run_bert(t))
-        be = evaluate("bert", scorer, human, machine, a.bert_line, "AI-style probability in %", a.target_fpr)
+        be = evaluate(name, scorer, human, machine, a.bert_line, "AI-style probability in %", a.target_fpr)
         pieces = [c.ai_probability for t in human for c in run_bert(t).chunks]
         if pieces:
             high = sum(1 for p in pieces if p >= 0.9)
@@ -131,7 +135,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     an = sub.add_parser("analyze", help="Analyze a text file (or standard input).")
     an.add_argument("path", nargs="?", help="Text file. Reads standard input when omitted.")
-    an.add_argument("--engine", choices=ENGINES, default="signals", help="signals (default), bert, or both")
+    an.add_argument("--engine", choices=ENGINES, default="signals", help="signals (default), bert, desklib, e5, both (signals+bert) or all")
     an.add_argument("--format", choices=("text", "json", "markdown"), default="text")
     an.add_argument("--all-rules", action="store_true", help="also list the rules that were not counted")
     an.add_argument("--calibration", help="JSON file written by 'eval --save-calibration'")
@@ -150,7 +154,7 @@ def build_parser() -> argparse.ArgumentParser:
     ev.add_argument("--ai", help="folder of machine-written texts (optional)")
     ev.add_argument("--engine", choices=ENGINES, default="signals")
     ev.add_argument("--line", type=float, help="score at or above which a text counts as flagged (signals; default from calibration)")
-    ev.add_argument("--bert-line", type=float, default=70.0, help="probability in %% at or above which a text is flagged (bert)")
+    ev.add_argument("--bert-line", type=float, default=70.0, help="probability in %% at or above which a text is flagged (model engines)")
     ev.add_argument("--target-fpr", type=float, default=0.05, help="share of human texts you accept flagging (default 0.05)")
     ev.add_argument("--by-folder", action="store_true", help="also show results for each sub-folder of --human (for example each book)")
     ev.add_argument("--save-calibration", help="write the suggested line for the signals engine to this JSON file")

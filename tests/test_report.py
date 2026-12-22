@@ -48,5 +48,19 @@ class ReportTests(unittest.TestCase):
             analyze("text", engine="magic")
 
 
+class ExtraEngineTests(unittest.TestCase):
+    def test_all_runs_every_engine_and_counts_their_calls(self):
+        a = analyze(common.long_ai(), engine="all", bert=fake(0.95), models={"desklib": fake(0.95), "e5": fake(0.05)})
+        self.assertEqual(sorted(a.models), ["desklib", "e5"])
+        self.assertIn("do not agree", a.agreement)
+        self.assertIn("models", a.to_dict())
+
+    def test_one_extra_engine_on_its_own(self):
+        a = analyze(common.long_ai(), engine="e5", models={"e5": fake(0.9)})
+        self.assertIsNone(a.signals)
+        self.assertIsNone(a.bert)
+        self.assertEqual(list(a.models), ["e5"])
+
+
 if __name__ == "__main__":
     unittest.main()

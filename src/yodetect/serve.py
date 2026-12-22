@@ -17,6 +17,7 @@ from typing import List, Optional, Sequence
 
 from . import __version__
 from .bert import MODEL_ID, BertEngine, EngineUnavailable
+from .models import MODEL_ENGINES
 from .report import ENGINES, analyze, to_json
 
 DEFAULT_ORIGINS = ("https://yogeshsn.com.np", "https://www.yogeshsn.com.np", "http://localhost:1316", "http://127.0.0.1:1316")
@@ -24,9 +25,10 @@ MAX_BODY = 2 * 1024 * 1024
 
 
 def make_server(host: str = "127.0.0.1", port: int = 8765, origins: Sequence[str] = DEFAULT_ORIGINS,
-                bert: Optional[BertEngine] = None) -> ThreadingHTTPServer:
+                bert: Optional[BertEngine] = None, models: Optional[dict] = None) -> ThreadingHTTPServer:
     allowed = {o.rstrip("/") for o in origins}
     engine = bert or BertEngine()
+    extra = models if models is not None else {n: MODEL_ENGINES[n]() for n in ("desklib", "e5")}
     state = {"bert_ready": False}
 
     class Handler(BaseHTTPRequestHandler):
@@ -93,7 +95,7 @@ def make_server(host: str = "127.0.0.1", port: int = 8765, origins: Sequence[str
             except (ValueError, KeyError, TypeError, UnicodeDecodeError):
                 return self._send(400, {"error": 'Send JSON like {"text": "...", "engine": "bert"}. Engines: ' + ", ".join(ENGINES) + "."})
             try:
-                result = analyze(text, engine=eng, bert=engine, min_words=min_words)
+                result = analyze(text, engine=eng, bert=engine, min_words=min_words, models=extra)
             except EngineUnavailable as exc:
                 return self._send(503, {"error": str(exc)})
             if eng in ("bert", "both"):
@@ -105,7 +107,8 @@ def make_server(host: str = "127.0.0.1", port: int = 8765, origins: Sequence[str
 
 def serve(host: str = "127.0.0.1", port: int = 8765, origins: Sequence[str] = DEFAULT_ORIGINS, model: str = MODEL_ID,
           device: Optional[str] = None) -> None:
-    server = make_server(host, port, origins, BertEngine(model_name=model, device=device))
+    server = make_server(host, port, origins, BertEngine(model_name=model, device=device),
+                         {n: MODEL_ENGINES[n](device=device) for n in ("desklib", "e5")})
     print(f"Yo AI Detect is listening on http://{host}:{port}  (only this computer can connect)")
     print("Allowed web pages: " + ", ".join(sorted(origins)))
     print("Leave this window open while you use the website tool. Press Ctrl+C to stop.")

@@ -12,3 +12,8 @@ the parts taken from it, so they are listed here and in `LICENSE`. Thank you to 
 Everything else (the text tools, the engine code, the report, the evaluation tool, the tests and this documentation) was written for this fork.
 
 Not copied: the "humanizer" service that Open-Detector promotes. This project does not help text avoid detection.
+
+## Models downloaded at run time (not included here)
+
+- desklib/ai-text-detector-v1.01, MIT licence, by Desklib.
+- MayZhou/e5-small-lora-ai-generated-detector, MIT licence, by MayZhou.
