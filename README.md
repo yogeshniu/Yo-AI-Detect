@@ -89,7 +89,18 @@ The tests use a stand-in for the BERT model, so they run offline and fast. The r
 
 ## Website tool
 
-The same signals engine runs in the browser at <https://yogeshsn.com.np/ai-writing-signals/>, written in JavaScript from the same rule pack.
+The same signals engine runs in the browser at <https://yogeshsn.com.np/ai-writing-signals/>, written in JavaScript from the same rule pack
+(`python tools/export_web.py <path>` regenerates the website's rule file from this repository).
+
+The BERT model is too big for a web page, so the website tool can use **your** copy instead:
+
+```bash
+pip install "yo-ai-detect[bert]"
+yo-detect serve                       # listens on 127.0.0.1:8765 only; leave it running
+```
+
+Then open the website tool, expand "Optional: add the BERT model", and press Connect. Your text goes only to your own computer. Only the
+website addresses you allow (`--allow-origin`) can read the answers, and nothing is stored. Some browsers (Safari) block pages from reaching your computer.
 
 ## Licence
 

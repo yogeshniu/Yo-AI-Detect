@@ -92,6 +92,17 @@ def _cmd_eval(a: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_serve(a: argparse.Namespace) -> int:
+    from .serve import DEFAULT_ORIGINS, serve
+    origins = tuple(DEFAULT_ORIGINS) + tuple(a.allow_origin or ())
+    try:
+        serve(a.host, a.port, origins, model=a.model, device=a.device)
+    except OSError as exc:
+        print(f"yo-detect: could not start the server on port {a.port}: {exc}", file=sys.stderr)
+        return 1
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="yo-detect", description="Writing-style signals and an optional trained model, with honest limits. Not proof of authorship.")
     p.add_argument("--version", action="version", version=f"yo-detect {__version__}")
@@ -127,6 +138,14 @@ def build_parser() -> argparse.ArgumentParser:
     ev.add_argument("--model", default=MODEL_ID)
     ev.add_argument("--device")
     ev.set_defaults(func=_cmd_eval)
+
+    sv = sub.add_parser("serve", help="Run a local server so a web page you trust (the website tool) can use your BERT engine.")
+    sv.add_argument("--host", default="127.0.0.1", help="keep the default so only this computer can connect")
+    sv.add_argument("--port", type=int, default=8765)
+    sv.add_argument("--allow-origin", action="append", help="web page address allowed to use it, e.g. https://example.org (repeatable)")
+    sv.add_argument("--model", default=MODEL_ID)
+    sv.add_argument("--device")
+    sv.set_defaults(func=_cmd_serve)
     return p
 
 
